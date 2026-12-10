@@ -40,7 +40,14 @@
             line-height: 1.5;
             color: var(--ink);
             background-color: var(--paper);
-            /* quadretti da quaderno */
+        }
+
+        /* quadretti da quaderno: restano fermi mentre scorri la pagina */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
             background-image:
                 linear-gradient(var(--grid) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid) 1px, transparent 1px);
