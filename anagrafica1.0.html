@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anagrafica Utente</title>
+  <style>
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    #risultato {
+      margin: 0;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 560px) {
+      main { grid-template-columns: 1fr; }
+      #risultato { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Inserisci i dati utente</h2>
+
+  <main>
+    <form id="formUtente" onsubmit="event.preventDefault(); mostraDati();">
+      <label>Nome: <input type="text" id="nome"></label><br><br>
+      <label>Cognome: <input type="text" id="cognome"></label><br><br>
+      <label>Indirizzo: <input type="text" id="indirizzo"></label><br><br>
+      <button type="submit">Invia</button>
+    </form>
+
+    <div id="dati">
+      <h3 id="risultato"></h3>
+    </div>
+  </main>
+
+  <script>
+    function mostraDati() {
+      const nome = document.getElementById('nome').value.trim();
+      const cognome = document.getElementById('cognome').value.trim();
+      const indirizzo = document.getElementById('indirizzo').value.trim();
+      const risultato = document.getElementById('risultato');
+
+      if (!nome || !cognome || !indirizzo) {
+        risultato.textContent = "Compila nome, cognome e indirizzo!";
+        return;
+      }
+
+      let testo = "Dati inseriti:\n";
+      testo += "Nome: " + nome + "\n";
+      testo += "Cognome: " + cognome + "\n";
+      testo += "Indirizzo: " + indirizzo;
+
+      risultato.textContent = testo;
+    }
+  </script>
+</body>
+</html>
