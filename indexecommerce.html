@@ -20,6 +20,21 @@
     .config-link { color: rgba(255,255,255,0.7); font-size: 0.8rem; text-decoration: none; }
     .config-link:hover { color: #fff; }
 
+    .scarica-csv {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      color: #fff;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.1);
+    }
+    .scarica-csv:hover { background: rgba(0, 0, 0, 0.25); }
+    .scarica-csv:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
     /* HERO */
     .hero { background: var(--color); color: #fff; padding: 3rem 2rem; text-align: center; }
     .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 0.5rem; }
@@ -83,6 +98,14 @@
     <span id="nav-tagline">il tuo negozio online</span>
   </div>
   <div class="nav-right">
+    <a class="scarica-csv" download="cataloghi-ecommerce.zip"
+       title="Scarica products.csv e scarpe.csv in un file ZIP"
+       aria-label="Scarica products.csv e scarpe.csv in un file ZIP"
+       href="data:application/zip;base64,UEsDBBQAAAAIAAAAIQCvg/3p4wEAAI8DAAAMAAAAcHJvZHVjdHMuY3N2jZLLjtsgFIb38xTnAXACNr5VqqpMW00XsRo1lTrbY8Axqu1jAdY0efqSy3Rm0UVWBo4wn77/H9EpZCNpMwzEtPHK2ZOlyTA7jniwcTE7czrRw2aeh3i66+MQhGT7EV2YLztFE2jr5wGP8H379QtohGIlYKZhsMqCgY4CKRyNw/NMpM2O9SHM/sN6beMzxq+W6Xzf9ytF4zr+NlAiirIqqryqqjQVidJYlhlmWun208tHyTmr6nrF+cMeR79MB/aEA/45wj7N3sNtJu3I6gukV71xI8GmecOUr5h3EQleyzwtcl7IhJtMmjwXddt2N6LyRkTTkf36lgjO+XOTs89L11kDL9aZwXh/YVE4qSgdL7Yh+ge3jOSiKzsRIGQc4u4+qCorilKkXPCkk2hqVchSq1dNmbxAXQNsUD0S/YaNddCkbItzoBmWITj0FIIdrnGq3s5xHqOrnh5juPBj09zDkosyyyKLLDORyKouqrrTQmF1YxHp1dCWDjYY1bPmGRr0wTjIWEOLf2fJuANNNFpFMMf57KiLx1GX9eGutPI0FkjmOZeiTMpO16JTuUBZ3GD+W5+f2MK+ZvEzmPCvPefWvhX6bGgPOzOBndSweLyLRspUSi7yhOtOtlnXqaLlN5TiyvIXUEsDBBQAAAAIAAAAIQAgIZFhQAIAADwEAAAKAAAAc2NhcnBlLmNzdo2TTY7bMAyF9z0FD2BnbPlHcYGimKbbTgu47Z6R6YSIfgxJzrQ5Vq/Qi1V2MoNZdBF4Y4gC+fG9J4NeYWbcQFq7bKCgPF/YWcrYGDxw+pk8XS7u3ROfKHtkD1/wF3RF1lvCE3lQGkNghaCcBTTG+ciXC65NYLl/5sB71gSWNERMcyxt4DOHydlrgS0YpyOnFtp53mTHGKfw/uGBEwKFzWzDlKYcN8qZh+noosvLphaiKwvR5pJIibZWQo7jx+cPdVFkpeg2XffuceABQ9ZHtNAbjsesV+gnhAEhkrUcgBM1qwU/QUxJBII9o72tM1CMeNAMZ/IDb6CPC24ge1kamMndh9qlr2ibqizavFUd7Ye2rIcKb7TbFXbnbJoSKNsdZ3WC7/g7aQGPWqep6F/lRh1X1kj6yhhmp9eTg0uOwXnWCu3iQMQN/LAv/rjkDfm0qHVpfQ1lV8q76NtCNkJUshCyyceyFkWLe2qG6kbfrvRP9AyfUCflKGtk/UZoPyeh7QE8Rf/3z4ocnUFemRUaFxQ7IDCU5sLOmTElKFnhIc4xOmANB3be3ql11ZXbpq5L2TS5bLtaViiqRhY32m6l/Yk2ZF/1AP3JOf0GNpww0sp4DUY6iZ4TIYJOFY86RbdfFX/GcUxhQBuX+jkl9z5A0XRtK4Qoqzof1Yhdt98iSXkDlPUC+G02mPUzDQS7q3+vAXirWnpsex7cf3LwktXZ7xfHU2in5WGe3Z2eF0nFqm3qbZWLdpBYKyWbsntJ7Ar5D1BLAQIUAxQAAAAIAAAAIQCvg/3p4wEAAI8DAAAMAAAAAAAAAAAAAACAAQAAAABwcm9kdWN0cy5jc3ZQSwECFAMUAAAACAAAACEAICGRYUACAAA8BAAACgAAAAAAAAAAAAAAgAENAgAAc2NhcnBlLmNzdlBLBQYAAAAAAgACAHIAAAB1BAAAAAA=">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+    </a>
     <a href="iniecommerce.html" class="config-link">⚙️ Config</a>
     <button class="cart-btn" onclick="window.location.href='cartecommerce.html'">
       🛒 Carrello <span class="cart-count" id="cart-count">0</span>
