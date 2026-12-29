@@ -65,6 +65,17 @@ dialog::backdrop{background:#0008}
 :is(.strumenti,.testa) .chip{box-shadow:2px 2px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 :is(.strumenti,.testa) .chip:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--blue)}
 @media (prefers-reduced-motion:reduce){:is(.strumenti,.testa) .chip{transition:none}}
+/* solo telefono */
+@media (max-width:560px){
+  header{display:flex;flex-direction:column;gap:16px}
+  .riga{display:contents}
+  .riga h1{order:1}
+  .intro{order:2}
+  .cerca{order:3;width:100%!important;margin-left:0}
+  .strumenti{order:4;flex-wrap:nowrap;gap:8px;margin-top:0}
+  .strumenti .chip{flex:1 1 auto;padding:7px 6px;font-size:.82rem;white-space:nowrap}
+  #tema{margin-left:0}
+}
 </style>
 </head>
 <body>
