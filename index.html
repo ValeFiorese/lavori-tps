@@ -46,6 +46,25 @@ section h2::after{content:"";flex:1;height:1px;background:var(--muted);opacity:.
 .cerca{width:220px;max-width:100%;margin-left:auto;padding:7px 12px;font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .cerca:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}
 .cerca:focus,.cerca:focus-visible{outline:none}
+/* filtro, tema, anteprima */
+:root[data-theme="light"]{--paper:#EEF2F8;--grid:#D9E1EE;--surface:#FFF;--bar:#E3EAF6;--ink:#14213D;--muted:#4A5878;--blue:#2447D6;color-scheme:light}
+:root[data-theme="dark"]{--paper:#0E1525;--grid:#17223A;--surface:#16203A;--bar:#1D2A4A;--ink:#E9EEFA;--muted:#A3B1CF;--blue:#8FA8FF;color-scheme:dark}
+:root[data-theme] footer,:root[data-theme] footer a{color:var(--ink)}
+.strumenti{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{padding:7px 14px;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:99px;cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--sun);color:#14213D}
+#tema{margin-left:auto}
+dialog{width:min(1100px,94vw);height:88vh;padding:0;border:2px solid var(--ink);border-radius:14px;background:var(--surface);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0008}
+.testa{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--bar);border-bottom:2px solid var(--ink)}
+.testa strong{margin-right:auto}
+#vista{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:700px){dialog{width:100%;max-width:100%;height:100dvh;max-height:100%;margin:0;border:0;border-radius:0}}
+
+:is(.strumenti,.testa) .chip{box-shadow:2px 2px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+:is(.strumenti,.testa) .chip:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--blue)}
+@media (prefers-reduced-motion:reduce){:is(.strumenti,.testa) .chip{transition:none}}
 </style>
 </head>
 <body>
@@ -53,6 +72,7 @@ section h2::after{content:"";flex:1;height:1px;background:var(--muted);opacity:.
 <header style="max-width:none">
 <div class="riga"><h1>Portfolio Github</h1><input class="cerca" type="search" placeholder="Cerca un lavoro" aria-label="Cerca un lavoro"></div>
 <p class="intro">Gli esercizi di TPS fatti per la scuola. Scegli una finestra per aprire il lavoro in una nuova scheda.</p>
+<div class="strumenti"><button class="chip" data-f="" aria-pressed="true">Tutti (12)</button><button class="chip" data-f="t-quarta" aria-pressed="false">Quarta</button><button class="chip" data-f="t-quinta" aria-pressed="false">Quinta</button><button class="chip" id="tema">◐ Tema</button></div>
 </header>
 <main>
 <section aria-labelledby="t-quarta">
@@ -80,9 +100,23 @@ section h2::after{content:"";flex:1;height:1px;background:var(--muted);opacity:.
 </main>
 <footer><span>Pubblicato con GitHub Pages.</span><a href="https://github.com/ValeFiorese/lavori-tps" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.66 2.64 3.28 1.25.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v2.78c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>Repository GitHub</a></footer>
 </div>
+<dialog id="prova" aria-labelledby="titolo"><div class="testa"><strong id="titolo"></strong><a class="chip" id="apri" target="_blank" rel="noopener">Apri ↗</a><button class="chip" id="chiudi" aria-label="Chiudi">✕</button></div><iframe id="vista" title="Anteprima del lavoro"></iframe></dialog>
 <script>
 const box=document.querySelector('.cerca');
-box.addEventListener('input',()=>{const q=box.value.trim().toLowerCase();document.querySelectorAll('main section').forEach(s=>{let n=0;s.querySelectorAll('li').forEach(li=>{const ok=li.querySelector('.name').textContent.toLowerCase().includes(q);li.style.display=ok?'':'none';if(ok)n++});s.style.display=n?'':'none';s.querySelector('.count').textContent=n+(n===1?' lavoro':' lavori')})});
+const chips=[...document.querySelectorAll('[data-f]')];let anno='';
+function filtra(){const q=box.value.trim().toLowerCase();document.querySelectorAll('main section').forEach(s=>{let n=0;s.querySelectorAll('li').forEach(li=>{const ok=li.querySelector('.name').textContent.toLowerCase().includes(q);li.style.display=ok?'':'none';if(ok)n++});s.style.display=n&&(!anno||s.getAttribute('aria-labelledby')===anno)?'':'none';s.querySelector('.count').textContent=n+(n===1?' lavoro':' lavori')})}
+box.addEventListener('input',filtra);
+chips.forEach(c=>c.onclick=()=>{anno=c.dataset.f;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));filtra()});
+const root=document.documentElement,tema=document.getElementById('tema');
+try{const t=localStorage.getItem('tema');if(t)root.dataset.theme=t}catch{}
+tema.onclick=()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const cambia=()=>{root.dataset.theme=d?'light':'dark';try{localStorage.setItem('tema',root.dataset.theme)}catch{}};
+cambia()};
+const prova=document.getElementById('prova'),vista=document.getElementById('vista');
+document.querySelectorAll('.win').forEach(w=>w.addEventListener('click',e=>{const r=w.getBoundingClientRect();if(!e.detail||e.clientY>r.top+r.height/2||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();document.getElementById('titolo').textContent=w.querySelector('.name').textContent;document.getElementById('apri').href=w.href;vista.src=w.getAttribute('href');prova.showModal()}));
+document.getElementById('chiudi').onclick=()=>prova.close();
+prova.onclose=()=>vista.src='about:blank';
+prova.addEventListener('click',e=>{if(e.target===prova)prova.close()});
 // la ricerca è larga come una finestra: il bordo destro resta fermo, si allunga a sinistra
 new ResizeObserver(([e])=>{const W=e.contentRect.width,n=Math.max(1,Math.floor((W+22)/272));box.style.width=(W-(n-1)*22)/n+'px'}).observe(document.querySelector('header'));
 </script>
